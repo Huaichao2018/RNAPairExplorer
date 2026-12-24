@@ -4,7 +4,7 @@
 
 **An interactive browser-based tool for exploring paired platelet and exosome-enriched RNA expression in lung adenocarcinoma.**
 
-[Open the explorer](index.html)
+[Open the explorer](https://huaichao2018.github.io/RNAPairExplorer/)
 
 </div>
 
@@ -30,10 +30,10 @@ The explorer is designed for transparent, participant-level exploration. It brin
 
 The embedded study dataset contains two expression matrices:
 
-| Fraction | miRNA | mRNA | circRNA | lncRNA | Total |
-|---|---:|---:|---:|---:|---:|
-| Platelets | 1,101 | 11,747 | 172 | 1,003 | 14,023 |
-| Exosome-enriched fraction | 217 | 5,170 | — | — | 5,387 |
+| Fraction                  | miRNA |   mRNA | circRNA | lncRNA |  Total |
+| ------------------------- | ----: | -----: | ------: | -----: | -----: |
+| Platelets                 | 1,101 | 11,747 |     172 |  1,003 | 14,023 |
+| Exosome-enriched fraction |   217 |  5,170 |       — |      — |  5,387 |
 
 Six participants are represented in the paired data:
 
@@ -64,10 +64,10 @@ The pooled coefficient is descriptive and does not replace the group-specific es
 
 Archived Benjamini–Hochberg (BH)-adjusted P values and INDEED flags are available only for the predefined within-fraction Pearson analyses in the fixed, preselected networks:
 
-| Analysis family | Tested RNA pairs | Candidate pairs |
-|---|---:|---:|
-| Platelet network | 5,995 | 326 |
-| Exosome-enriched network | 1,770 | 114 |
+| Analysis family          | Tested RNA pairs | Candidate pairs |
+| ------------------------ | ---------------: | --------------: |
+| Platelet network         |            5,995 |             326 |
+| Exosome-enriched network |            1,770 |             114 |
 
 The two analysis families were adjusted separately. These archived results do not extend to arbitrary user-selected pairs, other correlation methods, or cross-fraction analyses. Such additional analyses are exploratory and are not accompanied by multiple-testing adjustment.
 
