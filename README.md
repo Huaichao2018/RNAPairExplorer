@@ -14,7 +14,12 @@
 
 Platelets and circulating extracellular vesicle fractions provide complementary sources of RNA for liquid-biopsy research. RNA Pair Explorer is an interactive companion to a multilayer RNA network study of lung adenocarcinoma. It allows users to inspect relationships between selected RNAs within the same biological fraction and across paired platelet and exosome-enriched samples.
 
-The explorer is designed for transparent, participant-level exploration. It brings the study expression matrices, analysis routines, and visualization interface together in a single HTML file, so it can be opened locally or hosted as a static website without a server, database, package installation, or build process.
+The explorer is designed for transparent, participant-level exploration. It brings the study expression matrices, analysis routines, and visualization interface together in a single HTML file, so it can be opened locally or hosted as a static website without a server, database, package installation, or build process. All data and calculations are included in `index.html`.
+
+## Authors
+
+- Ruoxi Wu
+- Huaichao Luo
 
 ## What you can do
 
@@ -28,7 +33,7 @@ The explorer is designed for transparent, participant-level exploration. It brin
 
 ## Study data
 
-The embedded study dataset contains two expression matrices:
+The embedded study dataset contains two complete expression matrices:
 
 | Fraction                  | miRNA |   mRNA | circRNA | lncRNA |  Total |
 | ------------------------- | ----: | -----: | ------: | -----: | -----: |
@@ -40,7 +45,18 @@ Six participants are represented in the paired data:
 - **H01–H03:** healthy controls
 - **L01–L03:** participants with lung adenocarcinoma (LAC)
 
-The same participant codes are used across fractions to preserve the within-participant pairing required for cross-fraction analyses. The downloadable participant-level rows contain processed expression values on the study scales; they are not raw sequencing reads. Group means are displayed separately and should not be used for participant-level correlation analyses.
+The same participant codes are used across fractions to preserve the within-participant pairing required for cross-fraction analyses. The six participant rows are publicly downloadable and contain processed expression values on the study scales; they are not raw sequencing reads. Group means are displayed separately and should not be used for participant-level correlation analyses.
+
+## Full RNA catalog
+
+The catalog covers all 19,410 RNA measurements by fraction in the study matrices. An RNA present in both fractions contributes one entry per fraction. Choose **Raw P ≥ 0.05** to browse RNAs that did not reach the nominal differential-expression threshold. Select a class, search by identifier, or switch to BH FDR. **Filtered CSV** exports all matches across pages. **Full matrix CSV** always exports the complete fraction. Choose X and Y in the table, then **Analyze pair**. Select cross-fraction mode before opening the catalog to use one RNA from each fraction.
+
+| Fraction | Raw P ≥ 0.05 | Raw P < 0.05 | BH FDR ≥ 0.05 | BH FDR < 0.05 |
+|---|---:|---:|---:|---:|
+| Platelets | 13,113 | 910 | 14,022 | 1 |
+| Exosome-enriched fraction | 5,071 | 316 | 5,387 | 0 |
+
+Differential-expression P values use two-sided Welch tests, with P = 1 for uncomputable comparisons under the archived analysis. Each BH adjustment is specific to one fraction and RNA class. Failure to meet the threshold does not establish equal expression. Original expression scales and the study network are unchanged. Differential-expression values do not apply to imported data.
 
 ## Analysis and statistical notes
 
@@ -52,7 +68,7 @@ For a selected RNA pair, the explorer calculates the requested correlation using
 - **Spearman's ρ** for rank-based monotonic association;
 - **Kendall's τ-b** for rank association with tie adjustment.
 
-The interface reports the healthy-group, LAC-group, and pooled coefficients, together with the signed difference between the LAC and healthy coefficients. A coefficient that cannot be estimated is reported as `N/A`.
+The interface reports the healthy-group, LAC-group, and pooled coefficients, together with the signed difference between the LAC and healthy coefficients. Coefficients and group differences have explicit signs, e.g. `r = −0.971094` and `r = +0.927200`. A coefficient that cannot be estimated is reported as `N/A`.
 
 ### Group comparison
 
@@ -77,41 +93,7 @@ The two analysis families were adjusted separately. These archived results do no
 - The exact group-comparison procedure has limited resolution: when all 20 assignments are valid, its minimum two-sided P value is 0.10.
 - Exploratory correlations are not evidence of a regulatory relationship, causal interaction, or diagnostic performance.
 - The explorer is intended for research exploration and visualization. Results should be independently checked and interpreted in the context of the study design.
-
-## Run locally
-
-No installation is required.
-
-1. Download or clone this repository.
-2. Open `index.html` in a modern web browser.
-3. Select the RNA fraction, RNA pair, and correlation method.
-4. Inspect the calculated coefficients, participant-level values, and plot.
-5. Export the plot or result table when needed.
-
-The application is self-contained. Its study matrices and JavaScript analysis code are embedded in `index.html`; it does not need to retrieve data or scripts from an external server.
-
-## Deploy with GitHub Pages
-
-This repository can be hosted as a static GitHub Pages site.
-
-1. Keep `index.html`, `README.md`, and `.nojekyll` in the repository root.
-2. Open **Settings → Pages**.
-3. Under **Build and deployment**, select **Deploy from a branch**.
-4. Choose the `main` branch and the `/(root)` folder, then save.
-5. After deployment, open the Pages URL shown by GitHub.
-
-No build step, backend service, or database is required.
-
-> **Data-sharing notice:** A public GitHub Pages deployment also makes the participant-level expression data embedded in `index.html` publicly accessible. Confirm that the study's ethics approval, consent conditions, and data-sharing policy permit public distribution before publishing the repository.
-
-## Repository contents
-
-```text
-RNA-Pair-Explorer/
-├── index.html     # Self-contained application, study data, and analysis code
-├── README.md      # Project overview and documentation
-└── .nojekyll      # Disables Jekyll processing on GitHub Pages
-```
+- Associations do not establish regulation or diagnostic performance.
 
 ## Citation
 
